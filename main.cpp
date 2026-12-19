@@ -124,6 +124,28 @@ void maximum_repeating_substring_k() {
     (void)k;
 }
 
+void count_consistent_strings_allowed() {
+    std::string allowed = "ab";
+    std::vector<std::string> words = {"ad", "bd", "aaab", "baa", "badab"};
+    bool ok_char[26] = {false};
+    for (char c : allowed) ok_char[c - 'a'] = true;
+    int consistent = 0;
+    for (const auto& w : words) {
+        bool good = true;
+        for (char c : w) if (!ok_char[c - 'a']) good = false;
+        if (good) ++consistent;
+    }
+    (void)consistent;
+}
+
+void add_modulo_wrap() {
+    long long first_addend = 987654321LL;
+    long long second_addend = 876543219LL;
+    long long modulus = 1000000007LL;
+    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
+    (void)wrapped;
+}
+
 extern "C" int bright_prism();
 extern "C" void cedar_bridge();
 extern "C" void subtle_orbit();
@@ -139,6 +161,8 @@ int main() {
     reveal_minesweeper_click();
     generate_lucas_number();
     maximum_repeating_substring_k();
+    count_consistent_strings_allowed();
+    add_modulo_wrap();
     cedar_bridge();
     subtle_orbit();
     return bright_prism();

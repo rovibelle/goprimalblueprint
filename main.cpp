@@ -100,6 +100,30 @@ void reveal_minesweeper_click() {
     (void)result;
 }
 
+void generate_lucas_number() {
+    int index = 20;
+    long long previous = 2, current = 1;
+    for (int i = 2; i <= index; ++i) {
+        long long next = previous + current;
+        previous = current;
+        current = next;
+    }
+    long long lucas = (index == 0) ? 2 : current;
+    (void)lucas;
+}
+
+void maximum_repeating_substring_k() {
+    std::string sequence = "ababc", word = "ab";
+    int k = 0;
+    std::string repeated;
+    while (repeated.size() + word.size() <= sequence.size() + word.size()) {
+        repeated += word;
+        if (sequence.find(repeated) == std::string::npos) break;
+        ++k;
+    }
+    (void)k;
+}
+
 extern "C" int bright_prism();
 extern "C" void cedar_bridge();
 extern "C" void subtle_orbit();
@@ -113,6 +137,8 @@ int main() {
     measure_hamming_distance();
     compute_ipv4_header_checksum();
     reveal_minesweeper_click();
+    generate_lucas_number();
+    maximum_repeating_substring_k();
     cedar_bridge();
     subtle_orbit();
     return bright_prism();

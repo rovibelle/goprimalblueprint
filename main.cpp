@@ -63,6 +63,43 @@ void measure_hamming_distance() {
     (void)result;
 }
 
+void compute_ipv4_header_checksum() {
+    unsigned int header[10] = {0x4500u, 0x0073u, 0x0000u, 0x4000u, 0x4011u,
+                               0x0000u, 0xC0A8u, 0x0001u, 0xC0A8u, 0x00C7u};
+    unsigned int sum = 0u;
+    for (int i = 0; i < 10; ++i) {
+        sum += header[i];
+    }
+    while (sum >> 16) {
+        sum = (sum & 0xFFFFu) + (sum >> 16);
+    }
+    unsigned int result = (~sum) & 0xFFFFu;
+    (void)result;
+}
+
+void reveal_minesweeper_click() {
+    std::vector<std::string> board = {"EEEEE", "EEMEE", "EEEEE", "MEEEE", "EEEEE"};
+    int rows = 5, cols = 5, revealed = 0;
+    std::vector<std::pair<int, int>> stack = {{0, 0}};
+    while (!stack.empty()) {
+        auto [r, c] = stack.back();
+        stack.pop_back();
+        if (r < 0 || c < 0 || r >= rows || c >= cols || board[r][c] != 'E') continue;
+        int mines = 0;
+        for (int dr = -1; dr <= 1; ++dr)
+            for (int dc = -1; dc <= 1; ++dc) {
+                int nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nc >= 0 && nr < rows && nc < cols && board[nr][nc] == 'M') mines++;
+            }
+        board[r][c] = static_cast<char>('0' + mines);
+        revealed++;
+        if (mines == 0)
+            for (int dr = -1; dr <= 1; ++dr) for (int dc = -1; dc <= 1; ++dc) stack.push_back({r + dr, c + dc});
+    }
+    int result = revealed;
+    (void)result;
+}
+
 extern "C" int bright_prism();
 extern "C" void cedar_bridge();
 extern "C" void subtle_orbit();
@@ -74,6 +111,8 @@ int main() {
     mod_cycle();
     find_all_anagrams_sliding();
     measure_hamming_distance();
+    compute_ipv4_header_checksum();
+    reveal_minesweeper_click();
     cedar_bridge();
     subtle_orbit();
     return bright_prism();

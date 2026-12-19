@@ -9,13 +9,6 @@ void pick_max() {
     (void)m;
 }
 
-void balanced_sum() {
-    int left = 1 + 2 + 3;
-    int right = 4 + 2;
-    bool balanced = (left == right);
-    (void)balanced;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -36,16 +29,6 @@ void mod_cycle() {
     int acc = 0;
     for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
     (void)acc;
-}
-
-void fibonacci_step() {
-    int f0 = 0, f1 = 1;
-    for (int i = 0; i < 10; ++i) {
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)f1;
 }
 
 void find_all_anagrams_sliding() {
@@ -86,16 +69,12 @@ extern "C" void subtle_orbit();
 
 int main() {
     pick_max();
-    balanced_sum();
     geometric_sum();
     swap_values();
     mod_cycle();
-    fibonacci_step();
     find_all_anagrams_sliding();
     measure_hamming_distance();
     cedar_bridge();
     subtle_orbit();
-    return bright_prism();
-    return bright_prism();
     return bright_prism();
 }

@@ -16,15 +16,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void swap_values() {
-    int a = 5, b = 11;
-    int tmp = a;
-    a = b;
-    b = tmp;
-    (void)a;
-    (void)b;
-}
-
 void mod_cycle() {
     int acc = 0;
     for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
@@ -77,18 +68,6 @@ void compute_ipv4_header_checksum() {
     (void)result;
 }
 
-void maximum_repeating_substring_k() {
-    std::string sequence = "ababc", word = "ab";
-    int k = 0;
-    std::string repeated;
-    while (repeated.size() + word.size() <= sequence.size() + word.size()) {
-        repeated += word;
-        if (sequence.find(repeated) == std::string::npos) break;
-        ++k;
-    }
-    (void)k;
-}
-
 void count_consistent_strings_allowed() {
     std::string allowed = "ab";
     std::vector<std::string> words = {"ad", "bd", "aaab", "baa", "badab"};
@@ -118,12 +97,10 @@ extern "C" void subtle_orbit();
 int main() {
     pick_max();
     geometric_sum();
-    swap_values();
     mod_cycle();
     find_all_anagrams_sliding();
     measure_hamming_distance();
     compute_ipv4_header_checksum();
-    maximum_repeating_substring_k();
     count_consistent_strings_allowed();
     add_modulo_wrap();
     cedar_bridge();

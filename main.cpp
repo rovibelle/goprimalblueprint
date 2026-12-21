@@ -1,14 +1,6 @@
 #include <string>
 #include <vector>
 
-void pick_max() {
-    int a = 17, b = 42, c = 8;
-    int m = a;
-    if (b > m) m = b;
-    if (c > m) m = c;
-    (void)m;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -90,24 +82,11 @@ void add_modulo_wrap() {
     (void)wrapped;
 }
 
-void generate_lucas_number() {
-    int index = 20;
-    long long previous = 2, current = 1;
-    for (int i = 2; i <= index; ++i) {
-        long long next = previous + current;
-        previous = current;
-        current = next;
-    }
-    long long lucas = (index == 0) ? 2 : current;
-    (void)lucas;
-}
-
 extern "C" int bright_prism();
 extern "C" void cedar_bridge();
 extern "C" void subtle_orbit();
 
 int main() {
-    pick_max();
     geometric_sum();
     mod_cycle();
     find_all_anagrams_sliding();
@@ -115,7 +94,6 @@ int main() {
     compute_ipv4_header_checksum();
     count_consistent_strings_allowed();
     add_modulo_wrap();
-    generate_lucas_number();
     cedar_bridge();
     subtle_orbit();
     return bright_prism();
